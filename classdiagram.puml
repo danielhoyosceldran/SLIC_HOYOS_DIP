@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+
+package "algorithms" {
+    class SLIC {
+        + run(image_path, k_superpixels, m_compactness=10, num_iterations=10)
+        - _rgb_to_cielab(image_path)
+        - _initialize_clusters()
+        - _assign_pixels()
+        - _update_clusters()
+        - _enforce_connectivity()
+        - _save_result(original_image_path)
+    }
+}
+
+package "ui" {
+    class Interface {
+        + __init__(root)
+        + create_widgets()
+        + upload_image()
+        + select_image()
+        + run_slic()
+        + display_image(image_path)
+    }
+    Interface ..> SLIC : uses
+}
+
+@enduml
